@@ -36,35 +36,39 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
     font-display: swap;
 }
 
-* {
-  padding: 0;
-  margin: 0;
-}
-
 :root {
   --background-color: #141414;
   --text-color: #fefefe;
   --accent-color: #4fefcade;
-  --default-padding: 0.5rem;
+  --default-padding: 1rem;
 
   font-family: "Go Mono", monospace;
+  color-scheme: light dark;
   font-size: 12pt;
 }
 
 body {
   background-color: var(--background-color);
   color: var(--text-color);
-  padding: var(--default-padding) 280px;
   line-height: 1.9;
-
-  h1, h2, p, pre, ul {
-    padding: var(--default-padding) 0;
-  }
+  width: min(80ch, 100% - 2rem);
+  margin-inline: auto;
 
   pre {
     overflow-x: auto;
     white-space: pre;
     padding: var(--default-padding);
+
+    code {
+      font-family: "Go Mono", monospace;
+    }
+  }
+
+  footer {
+    border-top: 1px solid #fefefeb0;
+    font-size: 10pt;
+    text-align: center;
+    color: #fefefeb0;
   }
 
   img {
@@ -72,13 +76,6 @@ body {
     margin-left: auto;
     margin-right: auto;
     width: 90%;
-  }
-
-  ul {
-    list-style-position: inside;
-    display: flex;
-    flex-direction: column;
-    gap: var(--default-padding);
   }
 
   a {
@@ -91,33 +88,17 @@ body {
   }
 
   header {
-    margin: var(--default-padding) 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    padding-top: var(--default-padding);
 
     .links {
-      padding: 0;
-      list-style: none;
       display: flex;
-      flex-direction: row;
-      gap: 1rem;
+      gap: 2rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
     }
-  }
-
-  main {
-    margin: var(--default-padding) 0;
-  }
-
-  footer {
-    margin: var(--default-padding) 0;
-    border-top: 1px solid #fefefeb0;
-    font-size: 10pt;
-    text-align: center;
-    color: #fefefeb0;
-  }
-
-  @media (max-width: 1200px) {
-    padding: var(--default-padding) 140px;
   }
 }
